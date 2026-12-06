@@ -1,6 +1,7 @@
 import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { folderFromDelta, graphPage } from './graph.ts';
+import { retryGraphThrottle } from './graph-retry.ts';
 import { z } from 'zod';
 import { config, graphToken } from './graph-auth.ts';
 
@@ -34,7 +35,7 @@ async function sync() {
     const ingress={account:GRAPH_ACCOUNT,site:GRAPH_SITE,bearer:GRAPH_MANAGER_JWT,sourceNamespace:GRAPH_MAILBOX_NAMESPACE,sender:GRAPH_ALLOWED_SENDER,marker:GRAPH_SUBJECT_MARKER,expectedFolder:expected};
     for(let page=0;page<20;page++) {
       if (folderFromDelta(link)!==expected) throw Error('checkpoint_scope');
-      const result=await graphPage(link,access,ingress);
+      const result=await retryGraphThrottle(()=>graphPage(link,access,ingress));
       if(result.state==='reauthorise'&&!refreshed&&oauth) {
         refreshed=true;
         access=await graphToken(oauth,true);
