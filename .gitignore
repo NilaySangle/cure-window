@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+.runtime/
+
+# Private execution and OS artifacts
+.DS_Store
+*.log
+*.har
+*.dump
+*.backup
+*.sqlite*
+coverage/

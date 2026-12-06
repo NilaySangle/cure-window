@@ -1,0 +1,2 @@
+import {demoConfiguration} from '../src/demo-config.ts';
+try{demoConfiguration();if((process.env.CRON_SECRET??'').length<32)throw Error();console.log('Demo runtime configuration valid. Hosted account eligibility, dedicated project configuration and credential revocation still require operator verification.');}catch{console.error('Demo preflight failed. Check private keys, canonical origin, demo-only mode, dedicated project acknowledgement and absent provider credentials.');process.exitCode=1;}
